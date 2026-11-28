@@ -1,0 +1,129 @@
+{
+  "name": "Voice Agent - check_calendar (Rev 2)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Setup\n1. Open **Vapi Webhook Trigger** and create a **Header Auth** credential (Name: `x-vapi-secret`, Value: a long random secret). Put the same header and value on the Vapi tool's server settings.\n2. Attach your Google Calendar credential to **Check Busy Times**.\n3. Edit the settings block at the top of **Find Open Slots** (time zone, hours, slot length).\n4. Test with the Test URL, then **Activate**.",
+        "width": 420,
+        "height": 300
+      },
+      "name": "Setup Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        60
+      ],
+      "id": "1a-01"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "voice-agent-calendar",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Vapi Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        400
+      ],
+      "id": "1a-02"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "primary",
+          "mode": "list"
+        },
+        "returnAll": true,
+        "options": {
+          "timeMin": "={{ $now.toISO() }}",
+          "timeMax": "={{ $now.plus({ days: 14 }).toISO() }}",
+          "singleEvents": true,
+          "orderBy": "startTime"
+        }
+      },
+      "name": "Check Busy Times",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        400
+      ],
+      "alwaysOutputData": true,
+      "id": "1a-03"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== Settings: edit these to match your business =====\nconst TZ = 'America/New_York';      // IANA time zone of the business\nconst TZ_LABEL = 'Eastern time';    // how the agent should say the zone\nconst OPEN_HOUR = 9;                // first bookable hour (24h clock)\nconst CLOSE_HOUR = 17;              // appointments must END by this hour\nconst SLOT_MINUTES = 30;            // appointment length\nconst WORK_DAYS = [1, 2, 3, 4, 5];  // Luxon weekdays: 1 = Monday ... 7 = Sunday\nconst LOOKAHEAD_DAYS = 14;          // must match the calendar node's time window\nconst MIN_NOTICE_HOURS = 2;         // don't offer slots sooner than this\nconst OFFERS = 2;                   // how many options to offer the caller\n// ========================================================\n\nconst body = $('Vapi Webhook Trigger').first().json.body || {};\nconst msg = body.message || {};\nconst calls = msg.toolCallList || msg.toolCalls || [];\nconst toolCallId = (calls[0] && calls[0].id) || 'unknown';\n\n// Busy intervals. Handles timed events, all-day events, cancelled and \"free\" events.\n// The calendar node has \"Always Output Data\" on, so an empty calendar yields one empty item.\nconst busy = $input.all()\n  .map(item => item.json)\n  .filter(e => e && e.start && e.end && e.status !== 'cancelled' && e.transparency !== 'transparent')\n  .map(e => {\n    const allDay = !e.start.dateTime;\n    const s = allDay\n      ? DateTime.fromISO(e.start.date, { zone: TZ }).startOf('day')\n      : DateTime.fromISO(e.start.dateTime).setZone(TZ);\n    const en = allDay\n      ? DateTime.fromISO(e.end.date, { zone: TZ }).startOf('day')\n      : DateTime.fromISO(e.end.dateTime).setZone(TZ);\n    return { s, en };\n  });\n\nconst now = DateTime.now().setZone(TZ);\nconst earliest = now.plus({ hours: MIN_NOTICE_HOURS });\nconst offers = [];\n\nfor (let d = 0; d < LOOKAHEAD_DAYS && offers.length < OFFERS; d++) {\n  const day = now.startOf('day').plus({ days: d });\n  if (!WORK_DAYS.includes(day.weekday)) continue;\n  const close = day.set({ hour: CLOSE_HOUR, minute: 0, second: 0, millisecond: 0 });\n  let slot = day.set({ hour: OPEN_HOUR, minute: 0, second: 0, millisecond: 0 });\n  while (offers.length < OFFERS && slot.plus({ minutes: SLOT_MINUTES }) <= close) {\n    const end = slot.plus({ minutes: SLOT_MINUTES });\n    const clash = busy.some(b => slot < b.en && end > b.s);\n    if (slot >= earliest && !clash) {\n      offers.push(slot);\n      slot = slot.plus({ hours: 2 }); // spread the options out\n    } else {\n      slot = end;\n    }\n  }\n}\n\nconst spoken = dt => dt.toFormat(\"cccc, LLLL d 'at' h:mm a\");\nlet result;\nif (offers.length === 0) {\n  result = `No open ${SLOT_MINUTES}-minute appointments in the next ${LOOKAHEAD_DAYS} days. Offer to take a message so a staff member can call back to schedule.`;\n} else {\n  const options = offers.map(o => `${spoken(o)} ${TZ_LABEL} (start_iso: ${o.toISO()})`).join('; ');\n  result = `Open ${SLOT_MINUTES}-minute appointments: ${options}. Say the day and time naturally; never read the start_iso value aloud. Pass the chosen start_iso to create_event.`;\n}\n\nreturn [{ json: { results: [{ toolCallId, result }] } }];\n"
+      },
+      "name": "Find Open Slots",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        400
+      ],
+      "id": "1a-04"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "name": "Respond to Voice Agent",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        400
+      ],
+      "id": "1a-05"
+    }
+  ],
+  "connections": {
+    "Vapi Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check Busy Times",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Busy Times": {
+      "main": [
+        [
+          {
+            "node": "Find Open Slots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Open Slots": {
+      "main": [
+        [
+          {
+            "node": "Respond to Voice Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "name": "Voice Agent - create_event (Rev 2)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Setup\n1. Use the **same Header Auth credential** as the check_calendar workflow.\n2. Attach your Google Calendar credential to both calendar nodes.\n3. Keep the settings in **Parse Booking Request** identical to **Find Open Slots**.\n4. The event stores only name, callback number, email and a short reason. If you are a healthcare practice, confirm HIPAA/BAA coverage before storing caller details.",
+        "width": 420,
+        "height": 300
+      },
+      "name": "Setup Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        60
+      ],
+      "id": "1b-01"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "voice-agent-book",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Vapi Booking Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        400
+      ],
+      "id": "1b-02"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== Settings: keep in sync with \"Find Open Slots\" =====\nconst TZ = 'America/New_York';\nconst OPEN_HOUR = 9;\nconst CLOSE_HOUR = 17;\nconst SLOT_MINUTES = 30;\nconst WORK_DAYS = [1, 2, 3, 4, 5];\n// ========================================================\n\nconst body = $('Vapi Booking Webhook').first().json.body || {};\nconst msg = body.message || {};\nconst calls = msg.toolCallList || msg.toolCalls || [];\nconst call = calls[0] || {};\nconst toolCallId = call.id || 'unknown';\n\n// Arguments can arrive as an object or a JSON string depending on the platform.\nlet args = (call.function && call.function.arguments) || call.arguments || {};\nif (typeof args === 'string') {\n  try { args = JSON.parse(args); } catch (err) { args = {}; }\n}\n\nconst clean = (v, max) => String(v || '').replace(/[\\r\\n\\t]+/g, ' ').trim().slice(0, max);\nconst name = clean(args.caller_name, 80);\nconst phone = clean(args.callback_number, 30);\nconst email = clean(args.email, 120);\nconst reason = clean(args.reason, 200);\n\nlet error = '';\nlet start = DateTime.fromISO(String(args.start_iso || ''), { setZone: true });\nif (!start.isValid) error = 'The requested time was not understood.';\nelse start = start.setZone(TZ);\nif (!error && !name) error = 'The caller name is missing.';\nif (!error && !phone) error = 'The callback number is missing.';\n\nlet end = start.isValid ? start.plus({ minutes: SLOT_MINUTES }) : null;\nif (!error) {\n  const open = start.set({ hour: OPEN_HOUR, minute: 0, second: 0, millisecond: 0 });\n  const close = start.set({ hour: CLOSE_HOUR, minute: 0, second: 0, millisecond: 0 });\n  if (start < DateTime.now().setZone(TZ)) error = 'That time is in the past.';\n  else if (!WORK_DAYS.includes(start.weekday) || start < open || end > close) error = 'That time is outside business hours.';\n}\n\n// When invalid, use a harmless window so the calendar lookup still runs; \"Decide\" will reject it.\nif (error) {\n  start = DateTime.now().setZone(TZ);\n  end = start.plus({ minutes: 1 });\n}\n\nreturn [{ json: { toolCallId, valid: !error, error, start_iso: start.toISO(), end_iso: end.toISO(), name, phone, email, reason } }];\n"
+      },
+      "name": "Parse Booking Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        400
+      ],
+      "id": "1b-03"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "primary",
+          "mode": "list"
+        },
+        "returnAll": true,
+        "options": {
+          "timeMin": "={{ $json.start_iso }}",
+          "timeMax": "={{ $json.end_iso }}",
+          "singleEvents": true,
+          "orderBy": "startTime"
+        }
+      },
+      "name": "Re-check Slot",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.2,
+      "position": [
+        680,
+        400
+      ],
+      "alwaysOutputData": true,
+      "id": "1b-04"
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $('Parse Booking Request').first().json;\nconst s = DateTime.fromISO(req.start_iso);\nconst e = DateTime.fromISO(req.end_iso);\n\nconst conflict = $input.all()\n  .map(item => item.json)\n  .filter(ev => ev && ev.start && ev.end && ev.status !== 'cancelled' && ev.transparency !== 'transparent')\n  .some(ev => {\n    const es = ev.start.dateTime ? DateTime.fromISO(ev.start.dateTime) : DateTime.fromISO(ev.start.date);\n    const ee = ev.end.dateTime ? DateTime.fromISO(ev.end.dateTime) : DateTime.fromISO(ev.end.date);\n    return s < ee && e > es;\n  });\n\nlet reason = '';\nif (!req.valid) reason = req.error;\nelse if (conflict) reason = 'That time was just taken.';\n\nreturn [{ json: { ...req, ok: req.valid && !conflict, reason } }];\n"
+      },
+      "name": "Decide",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        400
+      ],
+      "id": "1b-05"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "ok-check",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Slot Free?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        400
+      ],
+      "id": "1b-06"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "primary",
+          "mode": "list"
+        },
+        "start": "={{ $json.start_iso }}",
+        "end": "={{ $json.end_iso }}",
+        "additionalFields": {
+          "summary": "=Appointment: {{ $json.name }}",
+          "description": "=Booked by voice agent.\nCallback: {{ $json.phone }}\nEmail: {{ $json.email }}\nReason: {{ $json.reason }}"
+        }
+      },
+      "name": "Create Event",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.2,
+      "position": [
+        1340,
+        300
+      ],
+      "id": "1b-07"
+    },
+    {
+      "parameters": {
+        "jsCode": "const TZ = 'America/New_York';      // keep in sync with \"Parse Booking Request\"\nconst TZ_LABEL = 'Eastern time';\nconst req = $('Decide').first().json;\nconst spoken = DateTime.fromISO(req.start_iso, { setZone: true }).setZone(TZ).toFormat(\"cccc, LLLL d 'at' h:mm a\");\nreturn [{ json: { results: [{ toolCallId: req.toolCallId, result: `Booked for ${spoken} ${TZ_LABEL}. Confirm the day and time with the caller.` }] } }];\n"
+      },
+      "name": "Format Confirmation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        300
+      ],
+      "id": "1b-08"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "name": "Respond Booked",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1780,
+        300
+      ],
+      "id": "1b-09"
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $('Decide').first().json;\nreturn [{ json: { results: [{ toolCallId: req.toolCallId, result: `Not booked: ${req.reason} Apologize, call check_calendar again to offer new times, or offer to take a message.` }] } }];\n"
+      },
+      "name": "Format Not Booked",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1340,
+        520
+      ],
+      "id": "1b-10"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "name": "Respond Not Booked",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1560,
+        520
+      ],
+      "id": "1b-11"
+    }
+  ],
+  "connections": {
+    "Vapi Booking Webhook": {
+      "main": [
+        [
+          {
+            "node": "Parse Booking Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Booking Request": {
+      "main": [
+        [
+          {
+            "node": "Re-check Slot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Re-check Slot": {
+      "main": [
+        [
+          {
+            "node": "Decide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decide": {
+      "main": [
+        [
+          {
+            "node": "Slot Free?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Event": {
+      "main": [
+        [
+          {
+            "node": "Format Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Confirmation": {
+      "main": [
+        [
+          {
+            "node": "Respond Booked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Not Booked": {
+      "main": [
+        [
+          {
+            "node": "Respond Not Booked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slot Free?": {
+      "main": [
+        [
+          {
+            "node": "Create Event",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Not Booked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
