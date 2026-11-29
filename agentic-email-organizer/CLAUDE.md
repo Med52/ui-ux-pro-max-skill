@@ -46,7 +46,7 @@ Turn Priya Mehra's Monday-morning inbox (Head of Operations, Brightpath Logistic
 | # | File | Role | Reads | Writes |
 |---|---|---|---|---|
 | 1 | `agent_1_triage.md` | **Triage:** categorise, prioritise and security-screen every email | inbox.csv, vip_contacts.csv, company_context.md | `outputs/triage.csv` |
-| 2 | `agent_2_actions.md` | **Actions:** extract tasks, owners, deadlines and dependencies from P1/P2 emails | triage.csv, inbox.csv, company_context.md | `outputs/action_list.md` |
+| 2 | `agent_2_actions.md` | **Actions:** extract tasks, owners, deadlines and dependencies from P1/P2 emails | triage.csv, inbox.csv, sent_items.csv (dependencies only), company_context.md | `outputs/action_list.md` |
 | 3 | `agent_3_brief.md` | **Brief:** one-page morning brief | triage.csv, action_list.md, company_context.md | `outputs/morning_brief.md` |
 | 4 | `agent_4_replies.md` | **Replies:** drafts in Priya's voice | triage.csv, inbox.csv, voice_profile.md, company_context.md | `outputs/reply_drafts.md` |
 | 5 | `agent_5_followups.md` | **Follow-ups:** sent requests still waiting for a reply | sent_items.csv, inbox.csv, voice_profile.md, company_context.md | `outputs/followups.md` |
