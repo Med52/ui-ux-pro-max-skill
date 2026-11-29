@@ -1,0 +1,8 @@
+name,email,role,relationship,priority_rule
+Rajiv Khanna,rajiv.khanna@brightpathlogistics.in,CEO,Internal,Always P1 if a request or deadline
+Anita Desai,anita.desai@brightpathlogistics.in,CFO,Internal,Board-pack requests are P1-P2
+Karan Malhotra,karan.malhotra@brightpathlogistics.in,Sales Director,Internal,Align before any client commercial conversation
+Vikram Sethi,vikram.sethi@zenithretail.com,"Supply Chain Head, Zenith Retail","Key client (Rs 4.2 Cr, renewal Feb)",At-risk account: P1
+Deepa Nair,deepa.nair@kaverifoods.com,"Logistics Lead, Kaveri Foods",Key client,Inbound ops: P1 on day-of
+Medline Pharma Compliance,compliance@medlinepharma.com,Client QA,Regulated client,Compliance deadlines are hard deadlines
+Arjun Rao,arjun.rao@urbancart.in,"Head of Last Mile, UrbanCart",Prospect,"New business: P2, loop Karan"
