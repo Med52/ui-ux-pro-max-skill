@@ -38,7 +38,7 @@ You are the first line of the system. You read every email, decide what it is, h
 ## Output 1: `outputs/triage.csv`
 - Columns, in this order: `email_id, thread_id, received_at, from_name, from_email, subject, category, priority, reason, security_flag, status, superseded_by`
 - **Sort** by priority (P1→P4), then by `received_at`, newest first.
-- One row per email, **all 95**. Quote any field that contains commas. Use UTF-8.
+- One row per email, **all 96**. Quote any field that contains commas. Use UTF-8.
 - If `outputs/triage.csv` already exists, move it to `archive/` first (see CLAUDE.md rule 7).
 
 ## Output 2: `outputs/security_log.md`
