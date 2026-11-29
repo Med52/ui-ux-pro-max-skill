@@ -1,0 +1,63 @@
+{
+  "_about": "Demo layer: Priya Mehra's inbox at Brightpath Logistics (fictional). Built from sample_data/inbox_data/company_context.md and vip_contacts.csv.",
+
+  "owner": {"name": "Priya Mehra", "email": "priya.mehra@brightpathlogistics.in"},
+  "snapshot_time": "2026-12-07 08:30",
+  "inbox_file": "../sample_data/inbox_data/inbox.json",
+  "sent_file": "../sample_data/inbox_data/sent_items.csv",
+
+  "internal_domains": ["brightpathlogistics.in"],
+  "trusted_domains": [
+    "zenithretail.com", "kaverifoods.com", "medlinepharma.com", "urbancart.in",
+    "swifttyres.co.in", "fuelone.in", "apexwarehousing.in", "cloudtrack.io",
+    "google.com", "microsoft.com", "slack.com", "zoho.com", "atlassian.net", "linkedin.com",
+    "hdfcbank.com", "gst.gov.in", "uber.com"
+  ],
+  "brand_domains": ["dhl.com", "microsoft.com", "google.com", "hdfcbank.com", "icicibank.com", "amazon.in", "paypal.com"],
+  "free_mail_domains": ["gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "protonmail.com"],
+
+  "people": [
+    {"name": "Rajiv Khanna", "email": "rajiv.khanna@brightpathlogistics.in", "role": "CEO", "base_priority": 1},
+    {"name": "Anita Desai", "email": "anita.desai@brightpathlogistics.in", "role": "CFO", "base_priority": 2},
+    {"name": "Karan Malhotra", "email": "karan.malhotra@brightpathlogistics.in", "role": "Sales Director", "base_priority": 2},
+    {"name": "Vikram Sethi", "email": "vikram.sethi@zenithretail.com", "role": "Zenith Retail (at-risk key client)", "base_priority": 1},
+    {"name": "Deepa Nair", "email": "deepa.nair@kaverifoods.com", "role": "Kaveri Foods (key client)", "base_priority": 1},
+    {"name": "Medline Pharma Compliance", "email": "compliance@medlinepharma.com", "role": "Medline QA (regulated client)", "base_priority": 2, "hard_deadlines": true},
+    {"name": "Arjun Rao", "email": "arjun.rao@urbancart.in", "role": "UrbanCart (prospect)", "base_priority": 2},
+    {"name": "Meera Iyer", "email": "meera.iyer@brightpathlogistics.in", "role": "EA to CEO"},
+    {"name": "Farhan Ali", "email": "farhan.ali@brightpathlogistics.in", "role": "Fleet Manager"},
+    {"name": "Sunil Yadav", "email": "sunil.yadav@brightpathlogistics.in", "role": "Warehouse Supervisor"},
+    {"name": "Neha Kapoor", "email": "neha.kapoor@brightpathlogistics.in", "role": "HR Manager"},
+    {"name": "Rakesh Jain", "email": "rakesh.jain@brightpathlogistics.in", "role": "Accounts"},
+    {"name": "Rohit Bansal", "email": "rohit.bansal@brightpathlogistics.in", "role": "IT Admin"},
+    {"name": "Ananya Sharma", "email": "ananya.sharma@brightpathlogistics.in", "role": "Ops team"},
+    {"name": "Sameer Gupta", "email": "sameer.gupta@brightpathlogistics.in", "role": "Ops team"},
+    {"name": "Kavya Menon", "email": "kavya.menon@brightpathlogistics.in", "role": "Ops team"},
+    {"name": "Priya Mehra", "email": "priya.mehra@brightpathlogistics.in", "role": "Head of Operations (owner)"}
+  ],
+  "client_domains": {"zenithretail.com": 2, "kaverifoods.com": 2, "medlinepharma.com": 2, "urbancart.in": 2},
+  "escalation_cc": ["rajiv.khanna@brightpathlogistics.in"],
+
+  "hot_topics": ["zenith", "kaveri", "medline", "board"],
+  "escalation_keywords": ["serious", "unacceptable", "third time", "no response yet", "second delay", "escalat"],
+  "critical_alert_keywords": ["reefer temp", "temperature excursion", "overspeed"],
+  "automated_local_parts": ["noreply", "no-reply", "notification", "notifications", "alerts", "calendar-notification",
+                            "drive-shares-noreply", "wms", "hrportal", "hrms", "lms", "jira", "expense"],
+
+  "routing_notes": [
+    {"keywords": ["pricing", "rate", "renewal", "service credit", "discount", "commercial"], "external_only": true,
+     "note": "Loop in Karan Malhotra (Sales Director) before replying on commercials."},
+    {"keywords": ["invoice", "statement"], "external_only": true,
+     "note": "Finance: check against the PO, then send to Rakesh (Accounts) for the Wednesday payment run."}
+  ],
+  "security_contact": "Rohit Bansal (IT Admin)",
+  "folders": {
+    "threat": "Quarantine",
+    "suspicious": "Quarantine",
+    "newsletter": "Archive/Newsletters",
+    "promotion": "Archive/Promotions",
+    "notification": "Archive/Notifications",
+    "auto_reply": "Archive/Auto-replies",
+    "human": "Inbox"
+  }
+}

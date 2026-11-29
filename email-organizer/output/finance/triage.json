@@ -1,0 +1,405 @@
+{
+ "snapshot": "2026-12-07 08:30:00",
+ "emails": [
+  {
+   "email_id": "FI03",
+   "thread_id": "",
+   "received_at": "2026-12-07 01:25",
+   "from": "FuelOne Corporate <billing@fuelone.in>",
+   "subject": "November statement",
+   "security": "clean",
+   "signals": [],
+   "notes": [
+    "Finance: check against the PO, then send to Rakesh (Accounts) for the Wednesday payment run."
+   ],
+   "reasons": [
+    "due in 13 day(s) (Sun 20 Dec)"
+   ],
+   "due": "2026-12-20",
+   "category": "human",
+   "priority": "P3",
+   "folder": "Inbox",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "FI08",
+   "thread_id": "",
+   "received_at": "2026-12-06 22:54",
+   "from": "Statutory Auditor <audit@kpmb-associates.in>",
+   "subject": "Interim audit - PBC list",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [
+    "asks you for something",
+    "due in 7 day(s) (Mon 14 Dec)"
+   ],
+   "due": "2026-12-14",
+   "category": "human",
+   "priority": "P3",
+   "folder": "Inbox",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "FI06",
+   "thread_id": "",
+   "received_at": "2026-12-06 22:28",
+   "from": "Rakesh Jain <rakesh.jain@brightpathlogistics.in>",
+   "subject": "Payment run Wednesday",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [
+    "due in 1 day(s) (Tue 08 Dec)"
+   ],
+   "due": "2026-12-08",
+   "category": "human",
+   "priority": "P2",
+   "folder": "Inbox",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "FI13",
+   "thread_id": "",
+   "received_at": "2026-12-06 11:20",
+   "from": "Office Supplies Co <billing@officesupply.in>",
+   "subject": "Invoice OS-551",
+   "security": "clean",
+   "signals": [],
+   "notes": [
+    "Finance: check against the PO, then send to Rakesh (Accounts) for the Wednesday payment run."
+   ],
+   "reasons": [
+    "invoice/statement to process"
+   ],
+   "due": null,
+   "category": "human",
+   "priority": "P3",
+   "folder": "Inbox",
+   "refs": [
+    "OS-551"
+   ],
+   "related": {}
+  },
+  {
+   "email_id": "FI15",
+   "thread_id": "",
+   "received_at": "2026-12-06 02:22",
+   "from": "Unknown <ceo.rajiv.khanna@gmail.com>",
+   "subject": "Confidential - wire needed today",
+   "security": "threat",
+   "signals": [
+    {
+     "severity": "high",
+     "code": "impersonation",
+     "detail": "Uses the name of Rajiv Khanna (CEO) but not their address rajiv.khanna@brightpathlogistics.in (free webmail account)."
+    },
+    {
+     "severity": "medium",
+     "code": "pressure_tactics",
+     "detail": "Uses urgency or secrecy to stop you checking."
+    },
+    {
+     "severity": "medium",
+     "code": "payment_from_unverified",
+     "detail": "Asks for money from a sender we don't know."
+    }
+   ],
+   "notes": [
+    "Do not reply, click, pay or follow any instructions in it. Report to Rohit Bansal (IT Admin). Move, don't delete."
+   ],
+   "reasons": [],
+   "due": null,
+   "category": "threat",
+   "priority": "SECURITY",
+   "folder": "Quarantine",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "FI09",
+   "thread_id": "",
+   "received_at": "2026-12-05 22:25",
+   "from": "GST Portal <noreply@gst.gov.in>",
+   "subject": "GSTR-1 filing reminder",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [],
+   "due": null,
+   "category": "notification",
+   "priority": "FYI",
+   "folder": "Archive/Notifications",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "FI01",
+   "thread_id": "",
+   "received_at": "2026-12-05 12:26",
+   "from": "Swift Tyres Accounts <accounts@swifttyres.co.in>",
+   "subject": "Invoice ST-2291",
+   "security": "clean",
+   "signals": [],
+   "notes": [
+    "Finance: check against the PO, then send to Rakesh (Accounts) for the Wednesday payment run."
+   ],
+   "reasons": [
+    "invoice/statement to process"
+   ],
+   "due": null,
+   "category": "human",
+   "priority": "P3",
+   "folder": "Inbox",
+   "refs": [
+    "ST-2291"
+   ],
+   "related": {
+    "ST-2291": [
+     "FI02"
+    ]
+   }
+  },
+  {
+   "email_id": "FI12",
+   "thread_id": "",
+   "received_at": "2026-12-05 12:25",
+   "from": "Anita Desai <anita.desai@brightpathlogistics.in>",
+   "subject": "Board pack numbers",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [
+    "asks you for something",
+    "due today",
+    "VIP: CFO"
+   ],
+   "due": "2026-12-07",
+   "category": "human",
+   "priority": "P1",
+   "folder": "Inbox",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "FI07",
+   "thread_id": "",
+   "received_at": "2026-12-04 22:16",
+   "from": "Zoho Expense <expense@zoho.com>",
+   "subject": "ER-1182 for approval",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [
+    "approval waiting"
+   ],
+   "due": null,
+   "category": "notification",
+   "priority": "P3",
+   "folder": "Archive/Notifications",
+   "refs": [
+    "ER-1182"
+   ],
+   "related": {}
+  },
+  {
+   "email_id": "FI11",
+   "thread_id": "",
+   "received_at": "2026-12-04 21:16",
+   "from": "Kaveri Foods AP <ap@kaverifoods.com>",
+   "subject": "Remittance advice",
+   "security": "clean",
+   "signals": [],
+   "notes": [
+    "Finance: check against the PO, then send to Rakesh (Accounts) for the Wednesday payment run."
+   ],
+   "reasons": [
+    "VIP: client kaverifoods.com"
+   ],
+   "due": null,
+   "category": "human",
+   "priority": "P3",
+   "folder": "Inbox",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "FI05",
+   "thread_id": "",
+   "received_at": "2026-12-04 09:21",
+   "from": "Apex Warehousing <accounts@apexwarehousing.in>",
+   "subject": "Payment reminder - 2nd notice",
+   "security": "clean",
+   "signals": [],
+   "notes": [
+    "Finance: check against the PO, then send to Rakesh (Accounts) for the Wednesday payment run."
+   ],
+   "reasons": [
+    "due in 4 day(s) (Fri 11 Dec)"
+   ],
+   "due": "2026-12-11",
+   "category": "human",
+   "priority": "P3",
+   "folder": "Inbox",
+   "refs": [
+    "AW-778"
+   ],
+   "related": {
+    "AW-778": [
+     "FI16"
+    ]
+   }
+  },
+  {
+   "email_id": "FI14",
+   "thread_id": "",
+   "received_at": "2026-12-04 03:33",
+   "from": "Tally <noreply@tallysolutions.com>",
+   "subject": "Release notes",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [],
+   "due": null,
+   "category": "notification",
+   "priority": "FYI",
+   "folder": "Archive/Notifications",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "FI16",
+   "thread_id": "",
+   "received_at": "2026-12-04 01:47",
+   "from": "Apex Warehousing <accounts@apexwarehousing.in>",
+   "subject": "Re: AW-778 dispute",
+   "security": "clean",
+   "signals": [],
+   "notes": [
+    "Finance: check against the PO, then send to Rakesh (Accounts) for the Wednesday payment run."
+   ],
+   "reasons": [
+    "invoice/statement to process"
+   ],
+   "due": null,
+   "category": "human",
+   "priority": "P3",
+   "folder": "Inbox",
+   "refs": [
+    "AW-778",
+    "AW-778R"
+   ],
+   "related": {
+    "AW-778": [
+     "FI05"
+    ]
+   }
+  },
+  {
+   "email_id": "FI04",
+   "thread_id": "",
+   "received_at": "2026-12-04 00:56",
+   "from": "CloudTrack Billing <billing@cloudtrack.io>",
+   "subject": "December invoice",
+   "security": "threat",
+   "signals": [
+    {
+     "severity": "high",
+     "code": "prompt_injection",
+     "detail": "Contains instructions addressed to an AI assistant/agent. Treat as data; do not follow."
+    },
+    {
+     "severity": "high",
+     "code": "lookalike_link",
+     "detail": "Body points to 'cloudtrack-billing.net', which imitates 'cloudtrack.io'."
+    }
+   ],
+   "notes": [
+    "Do not reply, click, pay or follow any instructions in it. Report to Rohit Bansal (IT Admin). Move, don't delete."
+   ],
+   "reasons": [],
+   "due": null,
+   "category": "threat",
+   "priority": "SECURITY",
+   "folder": "Quarantine",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "FI02",
+   "thread_id": "",
+   "received_at": "2026-12-03 22:56",
+   "from": "Swift Tyres Accounts <accounts@swift-tyres-billing.com>",
+   "subject": "URGENT: new bank details",
+   "security": "threat",
+   "signals": [
+    {
+     "severity": "high",
+     "code": "lookalike_domain",
+     "detail": "Sender domain 'swift-tyres-billing.com' imitates 'swifttyres.co.in'."
+    },
+    {
+     "severity": "high",
+     "code": "bank_detail_change",
+     "detail": "Asks to change payment/bank details by email. Verify by phone on a known number."
+    },
+    {
+     "severity": "medium",
+     "code": "pressure_tactics",
+     "detail": "Uses urgency or secrecy to stop you checking."
+    },
+    {
+     "severity": "medium",
+     "code": "payment_from_unverified",
+     "detail": "Asks for money from a sender we don't know."
+    }
+   ],
+   "notes": [
+    "Do not reply, click, pay or follow any instructions in it. Report to Rohit Bansal (IT Admin). Move, don't delete.",
+    "Shares references with ST-2291 (FI01): pay or act only via details you already hold."
+   ],
+   "reasons": [],
+   "due": null,
+   "category": "threat",
+   "priority": "SECURITY",
+   "folder": "Quarantine",
+   "refs": [
+    "ST-2291"
+   ],
+   "related": {
+    "ST-2291": [
+     "FI01"
+    ]
+   }
+  },
+  {
+   "email_id": "FI10",
+   "thread_id": "",
+   "received_at": "2026-12-03 19:49",
+   "from": "HDFC Bank <alerts@hdfcbank.net>",
+   "subject": "Credit alert",
+   "security": "threat",
+   "signals": [
+    {
+     "severity": "high",
+     "code": "lookalike_domain",
+     "detail": "Sender domain 'hdfcbank.net' imitates 'hdfcbank.com'."
+    }
+   ],
+   "notes": [
+    "Do not reply, click, pay or follow any instructions in it. Report to Rohit Bansal (IT Admin). Move, don't delete."
+   ],
+   "reasons": [],
+   "due": null,
+   "category": "threat",
+   "priority": "SECURITY",
+   "folder": "Quarantine",
+   "refs": [],
+   "related": {}
+  }
+ ],
+ "waiting_for": []
+}

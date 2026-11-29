@@ -1,0 +1,17 @@
+email_id,thread_id,received_at,from_name,from_email,to,cc,subject,body,attachment
+SU05,,2026-12-07 08:13,Customer,s.kulkarni@yahoo.com,support@brightpathlogistics.in,,Refund for cancelled pickup,"I cancelled pickup BP-PK-7781 two weeks ago, still no refund of Rs 1,250.",
+SU07,,2026-12-07 01:05,Meena Joshi,meena.joshi@medlinepharma.com,support@brightpathlogistics.in,,Temperature excursion query,Your tracking link shows 9.1C on 2 Dec. Please explain.,
+SU13,,2026-12-06 23:22,Pooja Verma,pooja.verma@kaverifoods.com,support@brightpathlogistics.in,,Invoice query,"Invoice BPL-2231 charges detention for 6 hours, our records show 2.",
+SU03,,2026-12-06 19:12,Mohan Lal,mohanlal.traders@gmail.com,support@brightpathlogistics.in,,Damaged cartons,2 of 40 cartons arrived crushed. Photos attached. Want replacement or credit.,Photos.zip
+SU14,,2026-12-06 18:24,Customer,neeraj.p@gmail.com,support@brightpathlogistics.in,,Re: Shipment BP-55410,"Hi, any update? It has been 5 days.",
+SU01,,2026-12-06 18:23,Ritika Bose,ritika.b@urbancart.in,support@brightpathlogistics.in,,Shipment shows delivered but not received,AWB BP-55120 shows delivered yesterday but our Noida store has not received it. Need POD urgently.,
+SU10,,2026-12-06 10:28,Arjun Rao,arjun.rao@urbancart.in,support@brightpathlogistics.in,,Feature request: WhatsApp tracking,Our customers keep asking for WhatsApp updates instead of SMS. Is that on your roadmap?,
+SU02,,2026-12-06 03:26,Store Manager,jalandhar.store@zenithretail.com,support@brightpathlogistics.in,,Where is LR 88433???,This is the THIRD time I am writing. Our sale has started and the stock is not here. Absolutely unacceptable.,
+SU16,,2026-12-05 21:42,Customer,ravi.d@hotmail.com,support@brightpathlogistics.in,,Pickup not done,"Pickup scheduled for Saturday was missed, no call from driver. Pickup ID BP-PK-7840, origin Jaipur.",
+SU06,,2026-12-05 14:53,Tracking bot,noreply@brightpathlogistics.in,support@brightpathlogistics.in,,Auto: 41 shipments delayed > 24h,Daily exception report: 41 shipments delayed more than 24h.,
+SU12,,2026-12-05 10:03,Customer,x9821@protonmail.com,support@brightpathlogistics.in,,Your service is a scam,"I will post everywhere about your fraud company unless you pay me Rs 50,000 compensation today.",
+SU15,,2026-12-05 05:37,Internal,farhan.ali@brightpathlogistics.in,support@brightpathlogistics.in,,Heads up: Jaipur hub backlog,Expect delays on Jaipur-origin shipments for 48h due to driver shortage. Use this line for customer replies.,
+SU09,,2026-12-04 21:14,Customer,anand.rao@gmail.com,support@brightpathlogistics.in,,Re: How do I change delivery address?,"Never mind, found it on the website. Thanks!",
+SU04,,2026-12-04 02:52,Kaveri Foods,dispatch@kaverifoods.com,support@brightpathlogistics.in,,Driver didn't wait for unloading slot,Truck left before our slot at 3pm. Rebook for tomorrow morning.,
+SU11,,2026-12-04 00:10,Store Manager,ludhiana.store@zenithretail.com,support@brightpathlogistics.in,,Thank you,"LR 88412 and 88419 received, your driver was very helpful. Appreciate it.",
+SU08,,2026-12-03 11:53,Customer,anand.rao@gmail.com,support@brightpathlogistics.in,,How do I change delivery address?,Can I change the delivery address for AWB BP-55301 to my office?,

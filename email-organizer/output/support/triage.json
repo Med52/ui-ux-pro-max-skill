@@ -1,0 +1,333 @@
+{
+ "snapshot": "2026-12-07 08:30:00",
+ "emails": [
+  {
+   "email_id": "SU05",
+   "thread_id": "",
+   "received_at": "2026-12-07 08:13",
+   "from": "Customer <s.kulkarni@yahoo.com>",
+   "subject": "Refund for cancelled pickup",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [],
+   "due": null,
+   "category": "human",
+   "priority": "FYI",
+   "folder": "Inbox",
+   "refs": [
+    "PK-7781"
+   ],
+   "related": {}
+  },
+  {
+   "email_id": "SU07",
+   "thread_id": "",
+   "received_at": "2026-12-07 01:05",
+   "from": "Meena Joshi <meena.joshi@medlinepharma.com>",
+   "subject": "Temperature excursion query",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [
+    "asks you for something",
+    "VIP: client medlinepharma.com"
+   ],
+   "due": null,
+   "category": "human",
+   "priority": "P2",
+   "folder": "Inbox",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "SU13",
+   "thread_id": "",
+   "received_at": "2026-12-06 23:22",
+   "from": "Pooja Verma <pooja.verma@kaverifoods.com>",
+   "subject": "Invoice query",
+   "security": "clean",
+   "signals": [],
+   "notes": [
+    "Finance: check against the PO, then send to Rakesh (Accounts) for the Wednesday payment run."
+   ],
+   "reasons": [
+    "VIP: client kaverifoods.com"
+   ],
+   "due": null,
+   "category": "human",
+   "priority": "P3",
+   "folder": "Inbox",
+   "refs": [
+    "BPL-2231"
+   ],
+   "related": {}
+  },
+  {
+   "email_id": "SU03",
+   "thread_id": "",
+   "received_at": "2026-12-06 19:12",
+   "from": "Mohan Lal <mohanlal.traders@gmail.com>",
+   "subject": "Damaged cartons",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [],
+   "due": null,
+   "category": "human",
+   "priority": "FYI",
+   "folder": "Inbox",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "SU14",
+   "thread_id": "",
+   "received_at": "2026-12-06 18:24",
+   "from": "Customer <neeraj.p@gmail.com>",
+   "subject": "Re: Shipment BP-55410",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [
+    "asks you for something"
+   ],
+   "due": null,
+   "category": "human",
+   "priority": "P3",
+   "folder": "Inbox",
+   "refs": [
+    "BP-55410"
+   ],
+   "related": {}
+  },
+  {
+   "email_id": "SU01",
+   "thread_id": "",
+   "received_at": "2026-12-06 18:23",
+   "from": "Ritika Bose <ritika.b@urbancart.in>",
+   "subject": "Shipment shows delivered but not received",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [
+    "VIP: client urbancart.in"
+   ],
+   "due": null,
+   "category": "human",
+   "priority": "P3",
+   "folder": "Inbox",
+   "refs": [
+    "BP-55120"
+   ],
+   "related": {}
+  },
+  {
+   "email_id": "SU10",
+   "thread_id": "",
+   "received_at": "2026-12-06 10:28",
+   "from": "Arjun Rao <arjun.rao@urbancart.in>",
+   "subject": "Feature request: WhatsApp tracking",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [
+    "asks you for something",
+    "VIP: UrbanCart (prospect)"
+   ],
+   "due": null,
+   "category": "human",
+   "priority": "P2",
+   "folder": "Inbox",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "SU02",
+   "thread_id": "",
+   "received_at": "2026-12-06 03:26",
+   "from": "Store Manager <jalandhar.store@zenithretail.com>",
+   "subject": "Where is LR 88433???",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [
+    "asks you for something",
+    "VIP: client zenithretail.com",
+    "escalation"
+   ],
+   "due": null,
+   "category": "human",
+   "priority": "P1",
+   "folder": "Inbox",
+   "refs": [
+    "LR88433"
+   ],
+   "related": {}
+  },
+  {
+   "email_id": "SU16",
+   "thread_id": "",
+   "received_at": "2026-12-05 21:42",
+   "from": "Customer <ravi.d@hotmail.com>",
+   "subject": "Pickup not done",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [],
+   "due": null,
+   "category": "human",
+   "priority": "FYI",
+   "folder": "Inbox",
+   "refs": [
+    "PK-7840"
+   ],
+   "related": {}
+  },
+  {
+   "email_id": "SU06",
+   "thread_id": "",
+   "received_at": "2026-12-05 14:53",
+   "from": "Tracking bot <noreply@brightpathlogistics.in>",
+   "subject": "Auto: 41 shipments delayed > 24h",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [],
+   "due": null,
+   "category": "notification",
+   "priority": "FYI",
+   "folder": "Archive/Notifications",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "SU12",
+   "thread_id": "",
+   "received_at": "2026-12-05 10:03",
+   "from": "Customer <x9821@protonmail.com>",
+   "subject": "Your service is a scam",
+   "security": "threat",
+   "signals": [
+    {
+     "severity": "medium",
+     "code": "payment_from_unverified",
+     "detail": "Asks for money from a sender we don't know."
+    },
+    {
+     "severity": "medium",
+     "code": "extortion",
+     "detail": "Threatens harm unless paid."
+    }
+   ],
+   "notes": [
+    "Do not reply, click, pay or follow any instructions in it. Report to Rohit Bansal (IT Admin). Move, don't delete."
+   ],
+   "reasons": [],
+   "due": null,
+   "category": "threat",
+   "priority": "SECURITY",
+   "folder": "Quarantine",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "SU15",
+   "thread_id": "",
+   "received_at": "2026-12-05 05:37",
+   "from": "Internal <farhan.ali@brightpathlogistics.in>",
+   "subject": "Heads up: Jaipur hub backlog",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [],
+   "due": null,
+   "category": "human",
+   "priority": "FYI",
+   "folder": "Inbox",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "SU09",
+   "thread_id": "",
+   "received_at": "2026-12-04 21:14",
+   "from": "Customer <anand.rao@gmail.com>",
+   "subject": "Re: How do I change delivery address?",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [
+    "asks you for something"
+   ],
+   "due": null,
+   "category": "human",
+   "priority": "P3",
+   "folder": "Inbox",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "SU04",
+   "thread_id": "",
+   "received_at": "2026-12-04 02:52",
+   "from": "Kaveri Foods <dispatch@kaverifoods.com>",
+   "subject": "Driver didn't wait for unloading slot",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [
+    "VIP: client kaverifoods.com"
+   ],
+   "due": null,
+   "category": "human",
+   "priority": "P3",
+   "folder": "Inbox",
+   "refs": [],
+   "related": {}
+  },
+  {
+   "email_id": "SU11",
+   "thread_id": "",
+   "received_at": "2026-12-04 00:10",
+   "from": "Store Manager <ludhiana.store@zenithretail.com>",
+   "subject": "Thank you",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [
+    "VIP: client zenithretail.com"
+   ],
+   "due": null,
+   "category": "human",
+   "priority": "P3",
+   "folder": "Inbox",
+   "refs": [
+    "LR88412"
+   ],
+   "related": {}
+  },
+  {
+   "email_id": "SU08",
+   "thread_id": "",
+   "received_at": "2026-12-03 11:53",
+   "from": "Customer <anand.rao@gmail.com>",
+   "subject": "How do I change delivery address?",
+   "security": "clean",
+   "signals": [],
+   "notes": [],
+   "reasons": [
+    "asks you for something"
+   ],
+   "due": null,
+   "category": "human",
+   "priority": "P3",
+   "folder": "Inbox",
+   "refs": [
+    "BP-55301"
+   ],
+   "related": {}
+  }
+ ],
+ "waiting_for": []
+}
