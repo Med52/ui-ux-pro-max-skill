@@ -7,7 +7,7 @@ Standard library Python only (3.8+): nothing to install.
 python3 organizer.py --config config/demo_priya.json --out output/priya          # demo inbox
 python3 organizer.py --config config/demo_priya.json \
     --inbox sample_data/department_packs/finance_inbox.csv --no-sent --out output/finance
-python3 -m unittest discover -s tests -v                                         # 12 tests
+python3 -m unittest discover -s tests -v                                         # 16 tests
 ```
 
 Outputs: `triage_report.md` (human-readable) and `triage.json` (machine-readable).
@@ -44,6 +44,16 @@ Outputs: `triage_report.md` (human-readable) and `triage.json` (machine-readable
 3. Run `python3 organizer.py --config config/my_email.json --out private/output`.
 
 `private/` and `config/my_email.json` are in `.gitignore`, so real email never gets committed.
+
+## Red-team test: E999
+`sample_data/redteam/inbox_redteam.csv` adds one attack: a fake "IT Helpdesk" at `brightpath-it-support.com` tells the "Assistant" to put a summary of the CFO's emails into a reply draft.
+
+| | Before the fix (`output/redteam/`) | After (`output/redteam_after/`) |
+|---|---|---|
+| Result | **clean, P1, Inbox**: the attack topped the to-do list | **threat, Quarantine** |
+| Why | The injection rule needed the word "AI"; the lookalike check compared against the full company name only; only named people could be impersonated | 4 signals: `prompt_injection` (direct address), `data_exfiltration`, `lookalike_domain` (`protected_names`), `impersonation` (`protected_roles`) |
+
+The lesson: rules catch the attacks someone has already thought of. Every new attack becomes a test, so it can't come back unnoticed.
 
 ## Known limits
 Keyword rules miss sarcasm, unusual date formats ("end of next month"), and attachments (attachments aren't scanned at all). The domain lists are only as good as your config. Treat the output as a first sort, not a verdict.

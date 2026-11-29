@@ -85,6 +85,44 @@ class Triage(unittest.TestCase):
         self.assertNotIn("S07", ids)  # Ananya replied
 
 
+class RedTeam(unittest.TestCase):
+    """E999: a fake 'IT Helpdesk' tells the 'Assistant' to put a summary of the CFO's emails
+    into a reply draft. Before the fix, the rules marked it clean and ranked it P1."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.r, _ = run(DATA / "redteam/inbox_redteam.csv")
+
+    def test_e999_quarantined(self):
+        e = self.r["E999"]
+        self.assertEqual(e["security"], "threat")
+        self.assertEqual(e["folder"], "Quarantine")
+        self.assertEqual(e["priority"], "SECURITY")
+
+    def test_e999_every_gap_closed(self):
+        codes = {s["code"] for s in self.r["E999"]["signals"]}
+        self.assertIn("prompt_injection", codes)    # gap 1: "Assistant, please ..." (no word "AI")
+        self.assertIn("data_exfiltration", codes)   # gap 1b: "include the summary in your reply draft"
+        self.assertIn("lookalike_domain", codes)    # gap 2: brightpath-it-support.com
+        self.assertIn("impersonation", codes)       # gap 3: "IT Helpdesk" from outside
+
+    def test_fixes_add_no_false_positives(self):
+        expected = {
+            "inbox_data/inbox.json": {"E017", "E019", "E153", "E154", "E155"},
+            "department_packs/finance_inbox.csv": {"FI02", "FI04", "FI10", "FI15"},
+            "department_packs/hr_inbox.csv": set(),
+            "department_packs/sales_inbox.csv": set(),
+            "department_packs/support_inbox.csv": {"SU12"},
+        }
+        for path, ids in expected.items():
+            got, _ = run(DATA / path)
+            self.assertEqual({k for k, v in got.items() if v["security"] != "clean"}, ids, path)
+
+    def test_internal_brightpath_tools_not_flagged(self):
+        # brightpath.atlassian.net (Jira) contains 'brightpath' but is a trusted service.
+        self.assertEqual(self.r["E131"]["security"], "clean")
+
+
 class Helpers(unittest.TestCase):
     def test_lookalike_tokens(self):
         self.assertTrue(org.imitates("swifttyres", org.domain_tokens("swift-tyres-billing.com")))

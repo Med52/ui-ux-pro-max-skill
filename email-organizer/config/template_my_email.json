@@ -1,33 +1,90 @@
 {
   "_about": "Template for your own inbox. Copy to my_email.json, fill in, and export your mail to JSON or CSV with columns: email_id, thread_id, received_at (YYYY-MM-DD HH:MM), from_name, from_email, to, cc, subject, body, attachment. Keep real exports OUT of git.",
-
-  "owner": {"name": "Your Name", "email": "you@example.com"},
+  "owner": {
+    "name": "Your Name",
+    "email": "you@example.com"
+  },
   "snapshot_time": null,
   "inbox_file": "../private/my_inbox.json",
   "sent_file": "../private/my_sent.csv",
-
-  "internal_domains": ["example.com"],
-  "trusted_domains": ["google.com", "microsoft.com"],
-  "brand_domains": ["microsoft.com", "google.com", "paypal.com", "amazon.com", "apple.com", "dhl.com", "fedex.com", "ups.com"],
-  "free_mail_domains": ["gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com", "protonmail.com"],
-
+  "internal_domains": [
+    "example.com"
+  ],
+  "trusted_domains": [
+    "google.com",
+    "microsoft.com"
+  ],
+  "brand_domains": [
+    "microsoft.com",
+    "google.com",
+    "paypal.com",
+    "amazon.com",
+    "apple.com",
+    "dhl.com",
+    "fedex.com",
+    "ups.com"
+  ],
+  "free_mail_domains": [
+    "gmail.com",
+    "yahoo.com",
+    "outlook.com",
+    "hotmail.com",
+    "icloud.com",
+    "protonmail.com"
+  ],
+  "protected_names": [
+    "yourcompany"
+  ],
+  "protected_roles": [
+    "it helpdesk",
+    "helpdesk",
+    "it support",
+    "service desk",
+    "payroll team"
+  ],
   "people": [
-    {"name": "Manager Name", "email": "manager@example.com", "role": "Manager", "base_priority": 1},
-    {"name": "Professor Name", "email": "prof@university.edu", "role": "Instructor", "base_priority": 2, "hard_deadlines": true}
+    {
+      "name": "Manager Name",
+      "email": "manager@example.com",
+      "role": "Manager",
+      "base_priority": 1
+    },
+    {
+      "name": "Professor Name",
+      "email": "prof@university.edu",
+      "role": "Instructor",
+      "base_priority": 2,
+      "hard_deadlines": true
+    }
   ],
   "client_domains": {},
   "escalation_cc": [],
-
   "hot_topics": [],
-  "escalation_keywords": ["urgent", "escalat", "final notice"],
-  "critical_alert_keywords": ["security alert", "sign-in attempt"],
-  "automated_local_parts": ["noreply", "no-reply", "notification", "notifications", "alerts"],
-
+  "escalation_keywords": [
+    "urgent",
+    "escalat",
+    "final notice"
+  ],
+  "critical_alert_keywords": [
+    "security alert",
+    "sign-in attempt"
+  ],
+  "automated_local_parts": [
+    "noreply",
+    "no-reply",
+    "notification",
+    "notifications",
+    "alerts"
+  ],
   "routing_notes": [],
   "security_contact": "your IT/security team",
   "folders": {
-    "threat": "Quarantine", "suspicious": "Quarantine", "newsletter": "Archive/Newsletters",
-    "promotion": "Archive/Promotions", "notification": "Archive/Notifications",
-    "auto_reply": "Archive/Auto-replies", "human": "Inbox"
+    "threat": "Quarantine",
+    "suspicious": "Quarantine",
+    "newsletter": "Archive/Newsletters",
+    "promotion": "Archive/Promotions",
+    "notification": "Archive/Notifications",
+    "auto_reply": "Archive/Auto-replies",
+    "human": "Inbox"
   }
 }
